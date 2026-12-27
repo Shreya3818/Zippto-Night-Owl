@@ -8,7 +8,7 @@ st.set_page_config(page_title='Zippto Night Owl', layout='wide')
 
 @st.cache_data
 def load():
-    d = pd.read_csv(ROOT/'data'/'cleaned_orders.csv', parse_dates=['created_ist'])
+    d = pd.read_csv(ROOT/'data'/'cleaned_orders.zip', parse_dates=['created_ist'])
     d['period'] = d.night.map({True:'Night', False:'Day'})
     return d, pd.read_csv(ROOT/'data'/'experiment_users.csv')
 
